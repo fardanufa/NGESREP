@@ -20,14 +20,14 @@ function formHTML(mode) {
       <div>
         <label for="email" class="block font-label-md text-label-md text-on-surface mb-1">Email</label>
         <input type="email" id="email" name="email" required maxlength="254" autocomplete="username"
-          class="w-full px-4 py-3 rounded-xl bg-surface-container border border-outline text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+          class="w-full px-4 py-3 rounded-xl bg-surface-container border border-outline text-on-surface placeholder:text-on-surface-variant focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
           placeholder="contoh@email.com">
       </div>
 
       <div>
         <label for="password" class="block font-label-md text-label-md text-on-surface mb-1">Password</label>
         <input type="password" id="password" name="password" required maxlength="256" ${isLogin ? "" : 'minlength="6" aria-describedby="password-hint"'} autocomplete="${isLogin ? 'current-password' : 'new-password'}"
-          class="w-full px-4 py-3 rounded-xl bg-surface-container border border-outline text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+          class="w-full px-4 py-3 rounded-xl bg-surface-container border border-outline text-on-surface placeholder:text-on-surface-variant focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
           placeholder="${isLogin ? 'Masukkan password' : 'Minimal 6 karakter'}">
         ${!isLogin ? `<p id="password-hint" class="font-body-sm text-body-sm text-on-surface-variant mt-1">Minimal 6 karakter.</p>` : ""}
       </div>
@@ -36,7 +36,7 @@ function formHTML(mode) {
       <div>
         <label for="confirmPassword" class="block font-label-md text-label-md text-on-surface mb-1">Konfirmasi Password</label>
         <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6" autocomplete="new-password"
-          class="w-full px-4 py-3 rounded-xl bg-surface-container border border-outline text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+          class="w-full px-4 py-3 rounded-xl bg-surface-container border border-outline text-on-surface placeholder:text-on-surface-variant focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
           placeholder="Ulangi password">
       </div>` : ""}
 

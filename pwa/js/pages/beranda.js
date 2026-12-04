@@ -46,7 +46,7 @@ function chipLabel(id, label, active) {
 export async function beranda(main, _id, signal) {
   main.innerHTML = `
   <section class="px-gutter pt-space-xs pb-space-sm">
-    <div class="bg-gradient-to-br from-surface-container-low via-surface-container to-surface-container-highest rounded-2xl p-space-md shadow-sm">
+    <div class="bg-linear-to-br from-surface-container-low via-surface-container to-surface-container-highest rounded-2xl p-space-md shadow-sm">
       <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed font-medium">Solusi masak lezat &amp; hemat ramah kantong mahasiswa kos.</p>
     </div>
   </section>
@@ -55,7 +55,7 @@ export async function beranda(main, _id, signal) {
     <div class="relative flex items-center w-full bg-surface-container-lowest rounded-full shadow-sm focus-within:outline focus-within:outline-2 focus-within:outline-primary">
       <span aria-hidden="true" class="material-symbols-outlined text-outline ml-space-md text-[22px]">search</span>
       <input id="recipe-search" type="search" aria-label="Cari resep atau bahan" placeholder="Cari resep atau bahan..."
-        class="w-full bg-transparent py-3 pl-space-xs pr-space-md text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md focus:outline-none">
+        class="w-full bg-transparent py-3 pl-space-xs pr-space-md text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md focus:outline-hidden">
     </div>
   </section>
 

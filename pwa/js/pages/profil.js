@@ -70,12 +70,12 @@ function editProfile(card, user, signal) {
       <div>
         <label for="display-name" class="block font-label-md text-label-md mb-1">Nama tampilan</label>
         <input id="display-name" autocomplete="nickname" required maxlength="60" value="${esc(user.display_name)}"
-          class="w-full px-4 py-3 rounded-xl bg-surface-container border border-outline focus:outline-none focus:ring-2 focus:ring-primary">
+          class="w-full px-4 py-3 rounded-xl bg-surface-container border border-outline focus:outline-hidden focus:ring-2 focus:ring-primary">
       </div>
       <div>
         <label for="profile-nim" class="block font-label-md text-label-md mb-1">NIM (opsional)</label>
         <input id="profile-nim" inputmode="numeric" pattern="[0-9]{1,30}" maxlength="30" value="${esc(user.nim)}"
-          aria-describedby="nim-hint" class="w-full px-4 py-3 rounded-xl bg-surface-container border border-outline focus:outline-none focus:ring-2 focus:ring-primary">
+          aria-describedby="nim-hint" class="w-full px-4 py-3 rounded-xl bg-surface-container border border-outline focus:outline-hidden focus:ring-2 focus:ring-primary">
         <p id="nim-hint" class="font-body-sm text-body-sm text-on-surface-variant">Gunakan angka saja, maksimal 30 digit.</p>
       </div>
       <div>

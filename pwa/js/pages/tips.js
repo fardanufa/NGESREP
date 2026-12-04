@@ -54,7 +54,7 @@ export async function tips(main, _id, signal) {
       <div class="w-full h-12 bg-surface-container-lowest rounded-full shadow-sm flex items-center px-space-md gap-space-sm focus-within:outline focus-within:outline-2 focus-within:outline-primary">
         <span aria-hidden="true" class="material-symbols-outlined text-outline text-[22px]">search</span>
         <input id="tips-search" type="search" aria-label="Cari tips" placeholder="Cari trik sayur, rice cooker, kulkas..."
-          class="w-full h-full min-w-0 bg-transparent text-on-surface placeholder:text-on-surface-variant text-body-md font-body-md focus:outline-none">
+          class="w-full h-full min-w-0 bg-transparent text-on-surface placeholder:text-on-surface-variant text-body-md font-body-md focus:outline-hidden">
         <button type="button" id="tips-clear" aria-label="Hapus pencarian" class="hidden text-outline hover:text-on-surface p-1 rounded-full">
           <span aria-hidden="true" class="material-symbols-outlined text-[18px]">close</span>
         </button>

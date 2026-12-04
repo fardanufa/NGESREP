@@ -30,7 +30,7 @@ function view(recipe) {
     <div class="relative w-full px-space-md pt-space-xs md:px-8">
       <div class="relative w-full aspect-[4/3] md:aspect-[16/9] md:max-w-3xl md:mx-auto rounded-3xl overflow-hidden shadow-lg bg-surface-container">
         ${imgTag(recipe.image_url, recipe.name, "w-full h-full object-cover", "eager")}
-        <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-black/20"></div>
+        <div class="absolute inset-0 bg-linear-to-t from-inverse-surface/80 via-transparent to-black/20"></div>
 
         <div class="absolute top-3 right-3 z-10">
           <button type="button" data-fav aria-label="Simpan ke favorit" class="w-11 h-11 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center shadow-md active:scale-95 transition-all disabled:opacity-50">

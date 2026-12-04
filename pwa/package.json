@@ -9,6 +9,7 @@
     "watch:css": "tailwindcss -i ./src/input.css -o ./css/style.css --watch"
   },
   "devDependencies": {
-    "tailwindcss": "3.4.17"
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
   }
 }
