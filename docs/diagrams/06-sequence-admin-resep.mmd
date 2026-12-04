@@ -1,0 +1,50 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#fff8f6"
+    primaryBorderColor: "#8e7166"
+    signalColor: "#a23a00"
+---
+sequenceDiagram
+    actor U as Admin
+    participant P as PWA / Beranda
+    participant A as API Express
+    participant S as Supabase Auth
+    participant G as Supabase Storage
+    participant D as PostgreSQL
+
+    U->>P: Masuk lewat formulir bersama, lalu buka Beranda
+    P->>A: GET /api/auth/admin/session
+    A->>S: Verifikasi cookie dan ambil akun
+    Note over A,S: API memeriksa email terkonfirmasi dan app_metadata.role
+    A-->>P: 204 jika akun admin
+    P-->>U: Tampilkan Tambah Resep, Ubah, dan Hapus
+    alt Tambah atau ubah resep
+        U->>P: Isi formulir dan klik Simpan
+        opt Foto baru dipilih
+            P->>A: POST /api/auth/admin/upload
+            A->>S: Verifikasi sesi dan role
+            A->>G: Unggah gambar ke bucket resep
+            G-->>A: Hasil unggah
+            A-->>P: 201 + URL gambar
+        end
+        P->>A: POST /api/auth/admin/recipes<br/>atau PUT /api/auth/admin/recipes/:id
+        A->>S: Verifikasi sesi dan role
+        A->>D: Insert atau update resep
+    else Hapus resep
+        U->>P: Klik Hapus dan konfirmasi
+        P->>A: DELETE /api/auth/admin/recipes/:id
+        A->>S: Verifikasi sesi dan role
+        A->>D: Hapus resep
+    end
+    D-->>A: Hasil operasi
+    alt Berhasil
+        A-->>P: 200 atau 201
+        P->>A: GET /api/recipes
+        A-->>P: Katalog terbaru
+        P-->>U: Perbarui daftar resep
+    else Gagal
+        A-->>P: Pesan kesalahan
+        P-->>U: Tampilkan kesalahan dan pertahankan formulir yang terbuka
+    end

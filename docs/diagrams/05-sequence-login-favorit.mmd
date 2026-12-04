@@ -1,0 +1,48 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#fff8f6"
+    primaryBorderColor: "#8e7166"
+    signalColor: "#a23a00"
+---
+sequenceDiagram
+    actor U as Pembaca
+    participant P as PWA / browser
+    participant A as API Express
+    participant S as Supabase Auth
+    participant D as PostgreSQL
+
+    U->>P: Buka Profil → Akun · Masuk / Daftar
+    U->>P: Kirim email dan kata sandi
+    P->>A: POST /api/auth/login<br/>atau POST /api/auth/register
+    A->>S: Masuk atau daftar dengan email
+    S-->>A: Hasil autentikasi
+    alt Perlu konfirmasi email
+        A-->>P: 201 needsConfirmation
+        P-->>U: Konfirmasi email lalu masuk kembali
+    else Sesi tersedia
+        A-->>P: Profil dasar + Set-Cookie HttpOnly
+        P->>A: GET /api/auth/favorites (cookie sesi)
+        A->>S: Verifikasi sesi
+        A->>D: Baca favorit akun
+        D-->>A: Daftar favorit
+        A-->>P: Daftar favorit akun
+        opt Ada favorit tamu
+            P->>A: PUT /api/auth/favorites/:id untuk setiap resep
+            A->>S: Verifikasi sesi
+            A->>D: Simpan favorit berdasarkan ID akun dan resep
+            A-->>P: 204
+            Note over P: Setelah impor selesai, hapus daftar tamu dan muat ulang favorit akun
+        end
+        P-->>U: Tampilkan akun dan sediakan daftar tersinkron di tab Favorit
+        opt Pengguna membuka Profil
+            P->>A: GET /api/auth/profile
+            A->>S: Verifikasi sesi
+            A->>D: Baca profil akun
+            A-->>P: Data profil
+        end
+    else Permintaan gagal
+        A-->>P: Pesan kesalahan
+        P-->>U: Tampilkan kesalahan pada formulir
+    end

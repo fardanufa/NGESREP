@@ -1,0 +1,55 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#fff8f6"
+    primaryBorderColor: "#8e7166"
+    lineColor: "#a23a00"
+---
+erDiagram
+    direction LR
+    "auth.users" ||--o| profiles : "memiliki"
+    "auth.users" ||--o{ favorites : "menyimpan"
+    recipes ||--o{ favorites : "difavoritkan"
+    categories o|..o{ recipes : "mengelompokkan"
+
+    "auth.users" {
+        uuid id PK
+        text email
+        jsonb raw_app_meta_data "role admin jika ditetapkan"
+    }
+    profiles {
+        uuid user_id PK,FK
+        text display_name
+        text nim "opsional"
+        text avatar "data URL JPEG, opsional"
+    }
+    favorites {
+        uuid user_id PK,FK
+        uuid recipe_id PK,FK
+        timestamptz created_at
+    }
+    recipes {
+        uuid id PK
+        text name
+        text description
+        text ingredients
+        text steps
+        text image_url
+        integer cost_estimate
+        integer cook_time
+        uuid category_id FK "opsional"
+        timestamptz created_at
+    }
+    categories {
+        uuid id PK
+        text name
+    }
+    tips {
+        uuid id PK
+        text title
+        text content
+        text highlight
+        text image_url
+        timestamptz created_at
+    }

@@ -1,0 +1,33 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#fff8f6"
+    primaryBorderColor: "#8e7166"
+    lineColor: "#a23a00"
+---
+flowchart TD
+    subgraph Device[Perangkat pengguna]
+      UI[Browser · antarmuka PWA]
+      SW[Service worker · cache aset]
+      Local[localStorage · katalog dan favorit]
+      UI <--> SW
+      UI <--> Local
+    end
+    subgraph Vercel
+      Static[Hosting PWA · aset statis<br/>dan rewrite /api/auth/*]
+      API[API Express · autentikasi, validasi,<br/>dan otorisasi admin]
+      Static -->|Teruskan permintaan akun| API
+    end
+    subgraph Supabase
+      Auth[Supabase Auth]
+      DB[(PostgreSQL · RLS)]
+      Storage[Storage · bucket publik resep]
+    end
+    Static -->|HTML, CSS, JS, manifest| UI
+    UI -->|HTTPS · API akun dengan cookie HttpOnly| Static
+    UI -->|HTTPS · GET katalog publik| API
+    API -->|Verifikasi pengguna dan sesi| Auth
+    API -->|Query dengan service role| DB
+    API -->|Unggah gambar dengan service role| Storage
+    Storage -->|Gambar melalui URL publik| UI

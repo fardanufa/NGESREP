@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+skinparam dpi 200
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #a23a00
+skinparam usecase {
+  BackgroundColor #fff8f6
+  BorderColor #8e7166
+}
+
+actor "Pembaca" as Reader
+actor "Pengunjung (tamu)" as Guest
+actor "Pengguna terdaftar" as User
+actor "Admin" as Admin
+
+Guest --|> Reader
+User --|> Reader
+Admin --|> User
+
+rectangle NGESREP {
+  usecase "Cari, filter, dan lihat resep" as Browse
+  usecase "Cari dan baca tips dapur" as Tips
+  usecase "Kelola favorit" as Favorites
+  usecase "Daftar akun" as Register
+  usecase "Masuk" as Login
+  usecase "Lihat dan edit profil" as Profile
+  usecase "Keluar" as Logout
+  usecase "Tambah atau ubah resep" as Save
+  usecase "Hapus resep" as Delete
+  usecase "Unggah foto resep" as Upload
+  usecase "Kelola kategori dan tips" as Catalog <<API>>
+}
+
+Reader -- Browse
+Reader -- Tips
+Reader -- Favorites
+Guest -- Register
+Guest -- Login
+User -- Login
+User -- Profile
+User -- Logout
+Admin -- Save
+Admin -- Delete
+Upload ..> Save : <<extend>>
+Admin -- Catalog
+@enduml

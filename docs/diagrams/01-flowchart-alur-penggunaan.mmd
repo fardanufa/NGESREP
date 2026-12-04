@@ -1,0 +1,24 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#fff8f6"
+    primaryBorderColor: "#8e7166"
+    lineColor: "#a23a00"
+---
+flowchart TD
+    Start([Mulai]) --> Home[Buka NGESREP → Beranda]
+    Home --> Menu{Pilih menu}
+    Menu -->|Beranda atau Tips| Catalog{Data tersedia<br/>dari API atau cache?}
+    Catalog -->|Ya| Browse[Cari atau filter resep,<br/>baca detail resep atau tips]
+    Catalog -->|Tidak| Retry[Tampilkan tombol Coba lagi]
+    Menu -->|Favorit| Favorite[Lihat, tambah, atau hapus favorit]
+    Favorite --> Session{Sedang masuk?}
+    Session -->|Tamu| Local[Simpan di perangkat]
+    Session -->|Akun| Sync[Simpan lewat API saat online]
+    Menu -->|Profil| Profile[Lihat profil atau pilih Masuk/Daftar]
+    Profile -->|Sesi aktif| Account[Edit profil atau kembali ke Beranda]
+    Account --> Admin{API mengonfirmasi admin?}
+    Admin -->|Ya| Manage[Tambah, ubah, atau hapus resep]
+    Admin -->|Tidak| ReadOnly[Jelajahi katalog seperti biasa]
+    Menu -->|Tutup aplikasi| End([Selesai])

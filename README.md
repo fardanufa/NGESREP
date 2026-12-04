@@ -32,10 +32,12 @@ Akronim: **N**ikmat, **G**ampang, **E**konomis, **S**ehat — **RE**sep **P**rak
 
 | Bagian | Pilihan |
 |---|---|
-| Frontend | HTML, JavaScript murni (ES Modules), Tailwind CSS v3.4 (dikompilasi) |
+| Frontend | HTML, JavaScript murni (ES Modules), Tailwind CSS v4.3 (dikompilasi) |
 | Backend | Node.js, Express 5, `@supabase/supabase-js` |
 | Database | Supabase (PostgreSQL) |
 | Hosting | API dan PWA: Vercel |
+
+Gunakan browser modern: Chrome 111+, Safari 16.4+, atau Firefox 128+.
 
 Font disajikan dari `pwa/fonts/`: Plus Jakarta Sans (SIL OFL) dan Material Symbols Outlined
 (Apache 2.0). Font ikon telah diperkecil menjadi 33 ikon yang digunakan aplikasi. Jika
@@ -47,7 +49,10 @@ menambah nama ikon baru, perbarui subset dan versi cache. Kedua lisensi disertak
 PWA (HTML + Tailwind terkompilasi + JS murni) --fetch HTTPS--> API Express (Vercel, CORS) --> Supabase (PostgreSQL)
 ```
 
-PWA tidak mengakses Supabase secara langsung. Semua data lewat API sendiri.
+PWA mengambil data aplikasi dari API sendiri; foto katalog bisa dimuat dari URL publik Supabase Storage.
+
+Lihat [Diagram Sistem](docs/diagrams.md) untuk flowchart penggunaan, use case, arsitektur,
+ERD, dan sequence diagram.
 
 ## Endpoint API
 
